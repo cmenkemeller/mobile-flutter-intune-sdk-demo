@@ -1,0 +1,20 @@
+{
+  "client_id": "YOUR_CLIENT_ID",
+  "account_mode": "SINGLE",
+  "broker_redirect_uri_registered": true,
+  "authorization_user_agent": "DEFAULT",
+  "redirect_uri": "msauth://com.example.intunedemo.sharepoint_viewer/YOUR_BASE64_SIGNATURE_HASH",
+  "authorities": [
+    {
+      "type": "AAD",
+      "audience": {
+        "type": "AzureADMyOrg",
+        "tenant_id": "YOUR_TENANT_ID"
+      }
+    }
+  ],
+  "logging": {
+    "pii_enabled": false,
+    "log_level": "WARNING"
+  }
+}
