@@ -63,3 +63,4 @@ key.properties
 lib/config/app_config.dart
 assets/msal_config.json
 android/app/src/main/res/raw/msal_config.json
+ios/Flutter/IntuneSecrets.xcconfig

@@ -1,0 +1,8 @@
+# Copy to android/local.properties and replace placeholders.
+# Use escaped backslashes on Windows.
+sdk.dir=YOUR_ANDROID_SDK_PATH
+APP_PACKAGE_NAME=YOUR_ANDROID_PACKAGE_NAME
+
+# MSAL redirect hash used by AndroidManifest placeholders.
+# Use raw base64 form here (with '='), not URL-encoded '%3D'.
+MSAL_REDIRECT_SIGNATURE_HASH=YOUR_BASE64_SIGNATURE_HASH

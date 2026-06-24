@@ -68,11 +68,11 @@
 	<key>IntuneMAMSettings</key>
 	<dict>
 		<key>ADALClientId</key>
-		<string>5aa364ae-0c25-4554-9a5f-c5dd03c3aa53</string>
+		<string>$(INTUNE_MAM_CLIENT_ID)</string>
 		<key>ADALRedirectUri</key>
-		<string>msauth.com.example.intunedemo.sharepointViewer://auth</string>
+		<string>msauth.$(PRODUCT_BUNDLE_IDENTIFIER)://auth</string>
 		<key>ADALAuthority</key>
-		<string>https://login.microsoftonline.com/211cfba1-9b0f-46aa-9e2d-478ed07f984e</string>
+		<string>https://login.microsoftonline.com/$(INTUNE_MAM_TENANT_ID)</string>
 		<key>AutoEnrollOnLaunch</key>
 		<true/>
 	</dict>

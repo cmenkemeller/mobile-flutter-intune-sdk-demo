@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -5,8 +7,25 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+val localProperties = Properties().apply {
+    val localPropertiesFile = rootProject.file("local.properties")
+    if (localPropertiesFile.exists()) {
+        localPropertiesFile.inputStream().use { load(it) }
+    }
+}
+
+val msalRedirectSignatureHash = localProperties.getProperty(
+    "MSAL_REDIRECT_SIGNATURE_HASH",
+    "YOUR_BASE64_SIGNATURE_HASH"
+)
+
+val appPackageName = localProperties.getProperty(
+    "APP_PACKAGE_NAME",
+    "YOUR_ANDROID_PACKAGE_NAME"
+)
+
 android {
-    namespace = "com.example.intunedemo.sharepoint_viewer"
+    namespace = appPackageName
     compileSdk = flutter.compileSdkVersion
     ndkVersion = "27.0.12077973"
 
@@ -20,11 +39,12 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.intunedemo.sharepoint_viewer"
+        applicationId = appPackageName
         minSdk = 28
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["msalRedirectSignatureHash"] = msalRedirectSignatureHash
     }
 
     buildTypes {

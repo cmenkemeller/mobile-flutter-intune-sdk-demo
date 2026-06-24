@@ -3,7 +3,7 @@
   "account_mode": "SINGLE",
   "broker_redirect_uri_registered": false,
   "authorization_user_agent": "WEBVIEW",
-  "redirect_uri": "msauth://com.example.intunedemo.sharepoint_viewer/YOUR_BASE64_SIGNATURE_HASH",
+  "redirect_uri": "msauth://YOUR_ANDROID_PACKAGE_NAME/YOUR_BASE64_SIGNATURE_HASH",
   "authorities": [
     {
       "type": "AAD",

@@ -17,11 +17,11 @@ class AppConfig {
   // To get the signature hash, run:
   //   keytool -exportcert -alias androiddebugkey -keystore ~/.android/debug.keystore | openssl sha1 -binary | openssl base64
   static const String androidRedirectUri =
-      'msauth://com.example.intunedemo.sharepoint_viewer/YOUR_BASE64_SIGNATURE_HASH';
+      'msauth://YOUR_ANDROID_PACKAGE_NAME/YOUR_BASE64_SIGNATURE_HASH';
 
   // iOS redirect URI from Azure Portal > App registrations > Authentication
   static const String iosRedirectUri =
-      'msauth.com.example.intunedemo.sharepointViewer://auth';
+      'msauth.YOUR_IOS_BUNDLE_ID://auth';
 
   /// Microsoft Graph scopes required for SharePoint file access
   static const List<String> scopes = [

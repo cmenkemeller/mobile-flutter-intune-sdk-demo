@@ -34,8 +34,8 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
-                    android:host="com.example.intunedemo.sharepoint_viewer"
-                    android:path="/TZ7YdXlxtbHVsRV3boQBgwnDiNI="
+                    android:host="${applicationId}"
+                    android:path="/${msalRedirectSignatureHash}"
                     android:scheme="msauth" />
             </intent-filter>
         </activity>

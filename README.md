@@ -62,7 +62,7 @@ android/app/src/main/kotlin/.../
 #### Add Android Platform
 
 1. In the app registration → **Authentication → Add a platform → Android**.
-2. Package name: `com.example.intunedemo.sharepoint_viewer`
+2. Package name: `YOUR_ANDROID_PACKAGE_NAME` (must match `APP_PACKAGE_NAME` in `android/local.properties`)
 3. Generate a signature hash:
    ```bash
    # Debug key
@@ -74,7 +74,7 @@ android/app/src/main/kotlin/.../
 #### Add iOS Platform
 
 1. In the app registration → **Authentication → Add a platform → iOS / macOS**.
-2. Bundle ID: `com.example.intunedemo.sharepointViewer`
+2. Bundle ID: `YOUR_IOS_BUNDLE_ID` (must match `IOS_BUNDLE_ID` in `ios/Flutter/IntuneSecrets.xcconfig`)
 
 #### Add API Permissions
 
@@ -103,10 +103,12 @@ The Intune MAM SDK AAR is **not included** in the repository (it is gitignored).
 The repository ships with `.example` template files. Copy them and fill in your Azure AD values:
 
 ```bash
-# Required — copy the 3 example config files:
+# Required — copy the example config files:
 cp lib/config/app_config.example.dart  lib/config/app_config.dart
 cp assets/msal_config.example.json     assets/msal_config.json
 cp msal_config.android.example.json    android/app/src/main/res/raw/msal_config.json
+cp android/local.properties.example    android/local.properties
+cp ios/Flutter/IntuneSecrets.xcconfig.example ios/Flutter/IntuneSecrets.xcconfig
 ```
 
 Then replace every `YOUR_*` placeholder in the copied files:
@@ -115,7 +117,10 @@ Then replace every `YOUR_*` placeholder in the copied files:
 |---|---|---|
 | `YOUR_CLIENT_ID` | Application (client) ID | Azure Portal → App registrations |
 | `YOUR_TENANT_ID` | Directory (tenant) ID | Azure Portal → App registrations |
-| `YOUR_BASE64_SIGNATURE_HASH` | URL-encoded signature hash (e.g. `TZ7Y...%3D`) | Output of `keytool … \| openssl base64` |
+| `YOUR_ANDROID_PACKAGE_NAME` | Android application package name (e.g. `com.example.intunedemo.sharepoint_viewer`) | Android app ID / Azure app registration Android platform |
+| `YOUR_IOS_BUNDLE_ID` | iOS bundle identifier (e.g. `com.example.intunedemo.sharepointViewer`) | iOS app ID / Azure app registration iOS platform |
+| `YOUR_BASE64_SIGNATURE_HASH` | Signature hash from `keytool` output (`TZ7Y...=`). Use URL-encoded form (`%3D`) only where specified. | Output of `keytool … \| openssl base64` |
+| `YOUR_ANDROID_SDK_PATH` | Absolute Android SDK path | Local machine SDK installation path |
 
 #### a) `lib/config/app_config.dart`
 
@@ -123,7 +128,7 @@ Then replace every `YOUR_*` placeholder in the copied files:
 static const String clientId = 'YOUR_CLIENT_ID';       // Application (client) ID
 static const String tenantId = 'YOUR_TENANT_ID';       // Directory (tenant) ID
 static const String androidRedirectUri =
-    'msauth://com.example.intunedemo.sharepoint_viewer/YOUR_BASE64_SIGNATURE_HASH';
+    'msauth://YOUR_ANDROID_PACKAGE_NAME/YOUR_BASE64_SIGNATURE_HASH';
 ```
 
 #### b) `assets/msal_config.json`
@@ -134,20 +139,31 @@ Replace `YOUR_CLIENT_ID`, `YOUR_TENANT_ID`, and `YOUR_BASE64_SIGNATURE_HASH` (UR
 
 Same replacements as above. This file is used by the native MSAL SDK.
 
-#### d) `android/app/src/main/AndroidManifest.xml`
+#### d) `android/local.properties`
 
-Replace `YOUR_BASE64_SIGNATURE_HASH` in the `BrowserTabActivity` data tag. **Do NOT URL-encode** the hash in the manifest (use `=` not `%3D`):
+Replace placeholders in your copied `android/local.properties` file:
+
+```properties
+sdk.dir=YOUR_ANDROID_SDK_PATH
+APP_PACKAGE_NAME=YOUR_ANDROID_PACKAGE_NAME
+MSAL_REDIRECT_SIGNATURE_HASH=YOUR_BASE64_SIGNATURE_HASH
+```
+
+The manifest reads this via Gradle placeholders. **Do NOT URL-encode** this hash (use `=` not `%3D`).
+
+Resulting manifest values are:
 
 ```xml
 <data
-    android:host="com.example.intunedemo.sharepoint_viewer"
-    android:path="/YOUR_BASE64_SIGNATURE_HASH"
+    android:host="${applicationId}"
+    android:path="/${msalRedirectSignatureHash}"
     android:scheme="msauth" />
 ```
 
-#### e) `ios/Runner/Info.plist`
+#### e) `ios/Flutter/IntuneSecrets.xcconfig`
 
-Replace `YOUR_CLIENT_ID` and `YOUR_TENANT_ID` in the `IntuneMAMSettings` dictionary.
+Replace `YOUR_IOS_BUNDLE_ID`, `YOUR_CLIENT_ID`, and `YOUR_TENANT_ID` in `ios/Flutter/IntuneSecrets.xcconfig`.
+`ios/Runner/Info.plist` now reads these values from build settings and should remain committed without real IDs.
 
 ### 4. iOS Setup (macOS only)
 
@@ -173,16 +189,11 @@ flutter run -d ios
 
 | Example File (committed) | Actual File (gitignored) | Placeholders to Replace |
 |---|---|---|
-| `lib/config/app_config.example.dart` | `lib/config/app_config.dart` | `YOUR_CLIENT_ID`, `YOUR_TENANT_ID`, `YOUR_BASE64_SIGNATURE_HASH` |
-| `assets/msal_config.example.json` | `assets/msal_config.json` | `YOUR_CLIENT_ID`, `YOUR_TENANT_ID`, `YOUR_BASE64_SIGNATURE_HASH` |
-| `msal_config.android.example.json` (project root) | `android/.../res/raw/msal_config.json` | `YOUR_CLIENT_ID`, `YOUR_TENANT_ID`, `YOUR_BASE64_SIGNATURE_HASH` |
-
-Additionally, update these **committed** build files manually:
-
-| File | Placeholders to Replace |
-|---|---|
-| `android/app/src/main/AndroidManifest.xml` | `YOUR_BASE64_SIGNATURE_HASH` (not URL-encoded — use `=` not `%3D`) |
-| `ios/Runner/Info.plist` | `YOUR_CLIENT_ID`, `YOUR_TENANT_ID` |
+| `lib/config/app_config.example.dart` | `lib/config/app_config.dart` | `YOUR_CLIENT_ID`, `YOUR_TENANT_ID`, `YOUR_ANDROID_PACKAGE_NAME`, `YOUR_IOS_BUNDLE_ID`, `YOUR_BASE64_SIGNATURE_HASH` |
+| `assets/msal_config.example.json` | `assets/msal_config.json` | `YOUR_CLIENT_ID`, `YOUR_TENANT_ID`, `YOUR_ANDROID_PACKAGE_NAME`, `YOUR_BASE64_SIGNATURE_HASH` |
+| `msal_config.android.example.json` (project root) | `android/.../res/raw/msal_config.json` | `YOUR_CLIENT_ID`, `YOUR_TENANT_ID`, `YOUR_ANDROID_PACKAGE_NAME`, `YOUR_BASE64_SIGNATURE_HASH` |
+| `android/local.properties.example` | `android/local.properties` | `YOUR_ANDROID_SDK_PATH`, `YOUR_ANDROID_PACKAGE_NAME`, `YOUR_BASE64_SIGNATURE_HASH` |
+| `ios/Flutter/IntuneSecrets.xcconfig.example` | `ios/Flutter/IntuneSecrets.xcconfig` | `YOUR_IOS_BUNDLE_ID`, `YOUR_CLIENT_ID`, `YOUR_TENANT_ID` |
 
 ---
 
@@ -208,7 +219,7 @@ Additionally, update these **committed** build files manually:
 After the app is deployed, the Intune admin needs to:
 
 1. **Upload the APK as a Line-of-Business app** in Microsoft Intune admin center → Apps → All apps → Add
-2. **Create an App Protection Policy** targeting package `com.example.intunedemo.sharepoint_viewer`
+2. **Create an App Protection Policy** targeting your configured Android package (`YOUR_ANDROID_PACKAGE_NAME`)
 3. **Optionally create a Conditional Access policy** requiring App Protection Policy for SharePoint / Graph access
 
 See [INTUNE_SDK_INTEGRATION.md](INTUNE_SDK_INTEGRATION.md) for detailed Intune configuration steps.
