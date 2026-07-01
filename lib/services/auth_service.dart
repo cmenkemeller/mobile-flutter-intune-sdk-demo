@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
+import 'package:flutter_intune_mam/flutter_intune_mam.dart';
 import '../config/app_config.dart';
 import '../screens/webview_login_screen.dart';
 
@@ -9,7 +9,6 @@ import '../screens/webview_login_screen.dart';
 /// (OAuth2 Authorization Code + PKCE) and the native Intune MAM SDK for
 /// MAM enrollment and silent token refresh.
 class AuthService {
-  static const _channel = MethodChannel('com.example.intunedemo/intune_auth');
 
   String? _accessToken;
   String? _refreshToken;
@@ -49,12 +48,12 @@ class AuthService {
     // Register the account with native MAM SDK for Intune enrollment
     if (_accessToken != null && _username != null) {
       try {
-        await _channel.invokeMethod('registerAccount', {
-          'accessToken': _accessToken,
-          'refreshToken': _refreshToken,
-          'username': _username,
-        });
-      } catch (e) {
+        await FlutterIntuneMAM.registerAccount(
+          accessToken: _accessToken!,
+          refreshToken: _refreshToken,
+          username: _username!,
+        );
+      } catch (_) {
         // MAM registration is best-effort; don't block sign-in
       }
     }
@@ -155,7 +154,7 @@ class AuthService {
 
   Future<void> signOut() async {
     try {
-      await _channel.invokeMethod('signOut');
+      await FlutterIntuneMAM.signOut();
     } catch (_) {
       // Best-effort sign out
     }

@@ -1,0 +1,21 @@
+name: flutter_intune_mam
+description: Flutter plugin for Microsoft Intune MAM SDK — platform channel bridge for MSAL auth and MAM enrollment on Android and iOS.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.7.0
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.microsoft.intune.flutter
+        pluginClass: FlutterIntuneMAMPlugin
+      ios:
+        pluginClass: FlutterIntuneMAMPlugin
