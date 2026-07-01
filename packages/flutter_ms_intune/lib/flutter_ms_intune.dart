@@ -25,7 +25,7 @@ class AuthConfiguration {
     this.authority,
   });
 
-  Map<String, Object?> _toMap() => {
+  Map<String, Object?> toMap() => {
         'clientId': clientId,
         'tenantId': tenantId,
         'androidRedirectUri': androidRedirectUri,
@@ -46,7 +46,7 @@ class IntuneAuthResult {
     required this.username,
   });
 
-  factory IntuneAuthResult._fromMap(Map<Object?, Object?> map) {
+  factory IntuneAuthResult.fromMap(Map<Object?, Object?> map) {
     return IntuneAuthResult(
       accessToken: map['accessToken'] as String,
       expiresOn: DateTime.fromMillisecondsSinceEpoch(map['expiresOn'] as int),

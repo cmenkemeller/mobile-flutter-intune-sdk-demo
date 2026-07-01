@@ -4,7 +4,7 @@
 
     <application
         android:label="SharePoint Viewer"
-        android:name="com.microsoft.intune.mam.client.app.MAMApplication"
+        android:name=".MainApplication"
         android:icon="@mipmap/ic_launcher"
         android:fullBackupContent="false"
         android:allowBackup="false">

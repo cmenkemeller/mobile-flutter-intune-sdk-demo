@@ -24,10 +24,12 @@ android {
         applicationId = "com.example.flutter_ms_intune_example"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        // Intune MAM SDK requires API 28+.
+        minSdk = 28
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["msalRedirectSignatureHash"] = "PLACEHOLDER_SIGNATURE_HASH"
     }
 
     buildTypes {
@@ -41,4 +43,8 @@ android {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    implementation(files("libs/Microsoft.Intune.MAM.SDK.aar"))
 }

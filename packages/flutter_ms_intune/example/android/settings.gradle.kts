@@ -14,6 +14,9 @@ pluginManagement {
         google()
         mavenCentral()
         gradlePluginPortal()
+        // MSAL's `common` dependency pulls in com.microsoft.device.display:display-mask,
+        // which is only published to Microsoft's Surface Duo SDK feed.
+        maven { url = uri("https://pkgs.dev.azure.com/MicrosoftDeviceSDK/DuoSDK-Public/_packaging/Duo-SDK-Feed/maven/v1") }
     }
 }
 

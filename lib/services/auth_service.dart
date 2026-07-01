@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:flutter_intune_mam/flutter_intune_mam.dart';
+import 'package:flutter_ms_intune/flutter_ms_intune.dart';
 import '../config/app_config.dart';
 import '../screens/webview_login_screen.dart';
 
@@ -48,7 +48,7 @@ class AuthService {
     // Register the account with native MAM SDK for Intune enrollment
     if (_accessToken != null && _username != null) {
       try {
-        await FlutterIntuneMAM.registerAccount(
+        await FlutterMsIntune.registerAccount(
           accessToken: _accessToken!,
           refreshToken: _refreshToken,
           username: _username!,
@@ -154,7 +154,7 @@ class AuthService {
 
   Future<void> signOut() async {
     try {
-      await FlutterIntuneMAM.signOut();
+      await FlutterMsIntune.signOut();
     } catch (_) {
       // Best-effort sign out
     }

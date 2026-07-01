@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_intune_mam/flutter_intune_mam.dart';
+import 'package:flutter_ms_intune/flutter_ms_intune.dart';
 import 'config/app_config.dart';
 import 'services/auth_service.dart';
 import 'screens/login_screen.dart';
@@ -7,7 +7,7 @@ import 'screens/login_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await FlutterIntuneMAM.initialize(AuthConfiguration(
+  await FlutterMsIntune.initialize(AuthConfiguration(
     clientId: AppConfig.clientId,
     tenantId: AppConfig.tenantId,
     androidRedirectUri: AppConfig.androidRedirectUri,

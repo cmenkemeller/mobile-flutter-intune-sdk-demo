@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'dart:async';
-
-import 'package:flutter/services.dart';
 import 'package:flutter_ms_intune/flutter_ms_intune.dart';
 
 void main() {
@@ -16,34 +13,51 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  String _platformVersion = 'Unknown';
-  final _flutterMsIntunePlugin = FlutterMsIntune();
+  String _status = 'Not initialized';
+  IntuneAuthResult? _authResult;
 
   @override
   void initState() {
     super.initState();
-    initPlatformState();
+    _initialize();
   }
 
-  // Platform messages are asynchronous, so we initialize in an async method.
-  Future<void> initPlatformState() async {
-    String platformVersion;
-    // Platform messages may fail, so we use a try/catch PlatformException.
-    // We also handle the message potentially returning null.
+  Future<void> _initialize() async {
     try {
-      platformVersion =
-          await _flutterMsIntunePlugin.getPlatformVersion() ?? 'Unknown platform version';
-    } on PlatformException {
-      platformVersion = 'Failed to get platform version.';
+      await FlutterMsIntune.initialize(const AuthConfiguration(
+        clientId: 'YOUR_CLIENT_ID',
+        tenantId: 'YOUR_TENANT_ID',
+        androidRedirectUri: 'msauth://com.example.flutter_ms_intune_example/signature',
+        iosRedirectUri: 'msauth.com.example.flutterMsIntuneExample://auth',
+      ));
+      if (!mounted) return;
+      setState(() => _status = 'Initialized — ready to sign in');
+    } on IntuneException catch (e) {
+      if (!mounted) return;
+      setState(() => _status = 'Initialize failed: $e');
     }
+  }
 
-    // If the widget was removed from the tree while the asynchronous platform
-    // message was in flight, we want to discard the reply rather than calling
-    // setState to update our non-existent appearance.
+  Future<void> _signIn() async {
+    try {
+      final result = await FlutterMsIntune.signIn(['User.Read']);
+      if (!mounted) return;
+      setState(() {
+        _authResult = result;
+        _status = 'Signed in as ${result.username}';
+      });
+    } on IntuneException catch (e) {
+      if (!mounted) return;
+      setState(() => _status = 'Sign in failed: $e');
+    }
+  }
+
+  Future<void> _signOut() async {
+    await FlutterMsIntune.signOut();
     if (!mounted) return;
-
     setState(() {
-      _platformVersion = platformVersion;
+      _authResult = null;
+      _status = 'Signed out';
     });
   }
 
@@ -51,8 +65,29 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        appBar: AppBar(title: const Text('Plugin example app')),
-        body: Center(child: Text('Running on: $_platformVersion\n')),
+        appBar: AppBar(title: const Text('flutter_ms_intune example')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(_status, textAlign: TextAlign.center),
+                const SizedBox(height: 24),
+                if (_authResult == null)
+                  ElevatedButton(
+                    onPressed: _signIn,
+                    child: const Text('Sign in'),
+                  )
+                else
+                  ElevatedButton(
+                    onPressed: _signOut,
+                    child: const Text('Sign out'),
+                  ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

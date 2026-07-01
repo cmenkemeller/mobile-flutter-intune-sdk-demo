@@ -70,7 +70,7 @@ class IntuneMAMManager(private val activity: Activity) {
     }
 
     // Called when the Dart side calls FlutterMsIntune.initialize(config).
-    fun initialize(config: AuthConfig) {
+    fun initialize(config: AuthConfig, result: MethodChannel.Result) {
         authConfig = config
 
         // Register the MAM service auth callback now that we have the config.
@@ -97,11 +97,13 @@ class IntuneMAMManager(private val activity: Activity) {
                             Log.w(TAG, "Could not load cached account: ${e.message}")
                         }
                     }.start()
+                    result.success(null)
                 }
 
                 override fun onError(exception: MsalException) {
                     msalInitError = exception.message
                     Log.e(TAG, "MSAL init failed: ${exception.message}", exception)
+                    result.error("MSAL_INIT_ERROR", exception.message, null)
                 }
             }
         )

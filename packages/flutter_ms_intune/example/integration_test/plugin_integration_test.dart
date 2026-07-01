@@ -14,11 +14,16 @@ import 'package:flutter_ms_intune/flutter_ms_intune.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('getPlatformVersion test', (WidgetTester tester) async {
-    final FlutterMsIntune plugin = FlutterMsIntune();
-    final String? version = await plugin.getPlatformVersion();
-    // The version string depends on the host platform running the test, so
-    // just assert that some non-empty string is returned.
-    expect(version?.isNotEmpty, true);
+  testWidgets('initialize completes and no account is signed in yet',
+      (WidgetTester tester) async {
+    await FlutterMsIntune.initialize(const AuthConfiguration(
+      clientId: 'test-client-id',
+      tenantId: 'test-tenant-id',
+      androidRedirectUri:
+          'msauth://com.example.flutter_ms_intune_example/signature',
+      iosRedirectUri: 'msauth.com.example.flutterMsIntuneExample://auth',
+    ));
+
+    expect(await FlutterMsIntune.getAccessToken(), isNull);
   });
 }

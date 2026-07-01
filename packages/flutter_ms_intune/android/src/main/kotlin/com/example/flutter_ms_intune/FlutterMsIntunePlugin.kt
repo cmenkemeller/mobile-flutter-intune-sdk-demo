@@ -51,8 +51,7 @@ class FlutterMsIntunePlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
                 val redirectUri = call.argument<String>("androidRedirectUri") ?: ""
                 val authority = call.argument<String>("authority")
                     ?: "https://login.microsoftonline.com/$tenantId"
-                manager.initialize(AuthConfig(clientId, tenantId, redirectUri, authority))
-                result.success(null)
+                manager.initialize(AuthConfig(clientId, tenantId, redirectUri, authority), result)
             }
             "signIn" -> manager.signIn(result, scopes(call))
             "acquireTokenSilent" -> manager.acquireTokenSilent(result, scopes(call))
