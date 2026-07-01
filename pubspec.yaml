@@ -15,8 +15,8 @@ dependencies:
   flutter_inappwebview: 6.1.5
   http: ^1.2.0
   crypto: ^3.0.3
-  flutter_intune_mam:
-    path: packages/flutter_intune_mam
+  flutter_ms_intune:
+    path: packages/flutter_ms_intune
 
 dev_dependencies:
   flutter_test:
